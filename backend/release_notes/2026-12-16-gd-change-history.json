@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-16",
+ "covers": [
+  "feature/gd-change-history"
+ ],
+ "notes": [
+  {
+   "id": "gd-change-history",
+   "type": "New",
+   "module": "Get Data",
+   "title": "See what changed in a master after each load",
+   "what": "A load can now keep a history of what it changed: the old value, the new value and the day. It also keeps which rows came and which went. It is a tick on each job and it is off at the start.",
+   "example": "Yesterday an article was in L_LEGGING and today it is in B-L_LEGGING. The history shows the article, both values and the date. Click the article to see all its changes.",
+   "where": "Get Data › Archive › Changes",
+   "status": "Off until someone switches it on",
+   "after": "Get Data › Sync Jobs › edit the job › tick Keep change history and pick the key, e.g. the article or the store code.",
+   "tables": [
+    "GD_CHANGE_LOG"
+   ]
+  }
+ ]
+}

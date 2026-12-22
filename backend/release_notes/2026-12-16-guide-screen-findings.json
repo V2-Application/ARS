@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-16",
+  "covers": [
+    "fix/guide-screen-findings"
+  ],
+  "notes": [
+    {
+      "id": "app-window-for-questions",
+      "type": "Better",
+      "module": "Tables & Screens",
+      "title": "ARS asks in its own window",
+      "what": "Before something is deleted, cleared or stopped, ARS now asks in its own window on every page. It says what happens and what stays. The small box of the browser is gone.",
+      "example": "Press the red button of a hold: the window names the store, the article, the size and how many pieces are given free.",
+      "where": "Hold Dashboard, Merge Rules, MSA, BDC Schedule, UPC Store Tracking, Grid Hierarchy, Get Data, Users, Settings and more"
+    },
+    {
+      "id": "msa-info-buttons",
+      "type": "Fixed",
+      "module": "MSA Stock & Grid Builder",
+      "title": "Two buttons on MSA that did nothing",
+      "what": "After a saved MSA run the buttons for the sequence and for the save job gave an error and showed nothing. Now they show their message.",
+      "example": "Press the button beside Database Sequence ID: a message says the sequence is in the list below.",
+      "where": "Listing & Alloc › MSA Stock Calculation"
+    },
+    {
+      "id": "right-words-on-screen",
+      "type": "Better",
+      "module": "Tables & Screens",
+      "title": "Clearer words on several pages",
+      "what": "The MSA threshold is a number of pieces, not a percent. The GAP Report says when the Date is not used. Daily DO Entry gives the reason of a failed upload on the page. BDC Schedule names the right page for Generate BDC.",
+      "example": "Choose a Date on GAP Report › Skip-Reason: a line under the filters says that the Date works only on Pend-Alloc Aging and BDC vs DO.",
+      "where": "MSA, GAP Report, Daily DO Entry, Operations Log, Reconciliation, BDC Schedule, Hold Dashboard, CONT% Plan"
+    },
+    {
+      "id": "all-tables-stored-values",
+      "type": "Fixed",
+      "module": "Tables & Screens",
+      "title": "All Tables shows the real values and asks before it saves a cell",
+      "what": "Figures were rounded and the zeros in front of a code were lost. Now you see the value as it is stored. When you change a cell, ARS shows the old and the new value and saves only after Save change.",
+      "example": "SLOC 0001 was shown as 1. Now it is 0001. Change CONT from 0.27 to 0.5: ARS asks first, and Cancel brings 0.27 back.",
+      "where": "Data Management › All Tables, open a table"
+    },
+    {
+      "id": "one-name-for-one-choice",
+      "type": "Better",
+      "module": "GRT ALC",
+      "title": "The same choice has the same name everywhere",
+      "what": "Which warehouse may ship is called Own RDC only, Own RDC first or All RDCs on every page of GRT ALC and BIN2BIN ALC. The steps at the top have the names of the menu. In 1SZ ALC your own store order is always My order.",
+      "example": "GRT ALC › 2 · Settings said Home only and Any warehouse. Now it says Own RDC only and All RDCs, the same as 4 · Run Allocation.",
+      "where": "GRT ALC, BIN2BIN ALC, 1SZ ALC"
+    },
+    {
+      "id": "jobs-view-all-links",
+      "type": "Fixed",
+      "module": "Tables & Screens",
+      "title": "View All on the Jobs Dashboard opens the right page",
+      "what": "The two links View All beside the upload jobs and the export jobs opened a page that does not exist. Now they open Upload Data and Export Data.",
+      "example": "Press View All beside Recent Upload Jobs: the page Upload Data opens.",
+      "where": "Data Management › Jobs Dashboard"
+    }
+  ]
+}

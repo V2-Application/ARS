@@ -1,0 +1,69 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+vite.config.js
+# Virtual env
+venv/
+.venv/
+env/
+# Old venv / node_modules that tools\launcher\setup.ps1 moved aside to delete
+*.delete-me/
+
+# Environment
+.env
+.env.local
+.env.production
+# Any other .env variant, including the .bak copies made when switching a
+# dev box between database servers — they carry the same credentials as .env.
+.env.*
+
+# Runtime settings (contains DB/SMTP credentials — never commit)
+app_settings.json
+backend/app_settings.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads & Exports
+uploads/
+backend/uploads/
+backend/exports/
+temp/
+
+# Node
+node_modules/
+frontend/node_modules/
+
+# Build output
+frontend/dist/
+frontend/build/
+
+# Database
+*.mdf
+*.ldf
+*.docs
+*.xlsx
+*.xls
+*.csv
+
+# Temp/cache
+backend/cache/
+*.pkl
+*.parquet
+__pycache__/

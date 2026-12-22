@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ARS – Global Design System
+   Professional, compact, consistent across all pages
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@layer base {
+  html { @apply text-[12px] leading-tight; }
+  body { @apply bg-gray-50 text-gray-900 font-sans antialiased; }
+  * { @apply border-gray-200; }
+
+  /* Smooth focus */
+  *:focus { @apply outline-none; }
+  *:focus-visible { @apply ring-2 ring-primary-500/40 ring-offset-1; }
+
+  /* Global typography */
+  h1 { @apply text-[16px] font-bold text-gray-900 leading-snug; }
+  h2 { @apply text-[14px] font-semibold text-gray-800 leading-snug; }
+  h3 { @apply text-[12px] font-semibold text-gray-700; }
+  p { @apply text-[11px] text-gray-600 leading-relaxed; }
+
+  /* Compact table defaults */
+  table { @apply text-[11px]; }
+  th { @apply text-[9px] font-bold text-gray-500 uppercase tracking-wider; }
+  td { @apply text-[11px] text-gray-700; }
+}
+
+@layer components {
+  /* ── Buttons ─────────────────────────────────────────────────────────── */
+  .btn { @apply inline-flex items-center justify-center gap-1.5 px-2.5 py-1 text-[10px] font-semibold rounded-md transition-all duration-150 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98]; }
+  .btn-primary { @apply btn bg-gradient-to-r from-primary-600 to-primary-500 text-white hover:from-primary-700 hover:to-primary-600 shadow-sm shadow-primary-600/20 hover:shadow-md; }
+  .btn-secondary { @apply btn bg-white text-gray-600 border border-gray-300 hover:bg-gray-50 hover:border-gray-400 shadow-sm; }
+  .btn-danger { @apply btn bg-gradient-to-r from-red-600 to-red-500 text-white hover:from-red-700 hover:to-red-600 shadow-sm; }
+  .btn-success { @apply btn bg-gradient-to-r from-emerald-600 to-emerald-500 text-white hover:from-emerald-700 hover:to-emerald-600 shadow-sm; }
+  .btn-ghost { @apply btn bg-transparent text-gray-500 hover:bg-gray-100 hover:text-gray-800; }
+  .btn-sm { @apply px-2 py-0.5 text-[9px]; }
+  .btn-lg { @apply px-4 py-1.5 text-[11px]; }
+
+  /* ── Cards ───────────────────────────────────────────────────────────── */
+  .card { @apply bg-white rounded-lg border border-gray-200/80 shadow-sm; }
+  .card-header { @apply px-3 py-2 border-b border-gray-100 bg-gradient-to-r from-gray-50/80 to-white text-[12px] font-semibold; }
+  .card-body { @apply px-3 py-2; }
+
+  /* ── Form inputs ─────────────────────────────────────────────────────── */
+  .input { @apply w-full px-2 py-1 text-[11px] border border-gray-300 rounded-md bg-white placeholder-gray-400 focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all shadow-sm; }
+  .input-error { @apply border-red-400 focus:ring-red-500/20 focus:border-red-500; }
+  .label { @apply block text-[10px] font-semibold text-gray-500 uppercase tracking-wider mb-0.5; }
+
+  /* ── Select ──────────────────────────────────────────────────────────── */
+  select { @apply text-[11px]; }
+
+  /* ── Badges ──────────────────────────────────────────────────────────── */
+  .badge { @apply inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-semibold; }
+  .badge-primary { @apply badge bg-primary-100 text-primary-700; }
+  .badge-success { @apply badge bg-emerald-100 text-emerald-700; }
+  .badge-warning { @apply badge bg-amber-100 text-amber-700; }
+  .badge-danger { @apply badge bg-red-100 text-red-700; }
+  .badge-gray { @apply badge bg-gray-100 text-gray-600; }
+
+  /* ── Stats ───────────────────────────────────────────────────────────── */
+  .stat-card { @apply card p-3 flex flex-col gap-0.5 bg-gradient-to-br from-white to-gray-50/50; }
+  .stat-value { @apply text-lg font-bold text-gray-900; }
+  .stat-label { @apply text-[10px] text-gray-500 font-medium; }
+
+  /* ── Table enhancements ──────────────────────────────────────────────── */
+  .table-container { @apply bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm; }
+  .table-header { @apply bg-gradient-to-r from-gray-50 to-gray-100/50 text-gray-600 font-semibold text-[10px]; }
+
+  /* ── Page headers ────────────────────────────────────────────────────── */
+  .page-title { @apply text-[15px] font-bold text-gray-900; }
+  .page-subtitle { @apply text-[10px] text-gray-500 mt-0.5; }
+
+  /* ── Tag/chip ────────────────────────────────────────────────────────── */
+  .tag { @apply inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-semibold bg-gray-100 text-gray-600 border border-gray-200; }
+  .tag-primary { @apply tag bg-primary-50 text-primary-700 border-primary-200; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   AG Grid Theme – Compact & Professional
+   ═══════════════════════════════════════════════════════════════════════════ */
+.ag-theme-alpine {
+  --ag-header-background-color: #f8fafc;
+  --ag-header-foreground-color: #374151;
+  --ag-row-hover-color: #f0f7ff;
+  --ag-selected-row-background-color: #bfdbfe;
+  --ag-font-size: 9px;
+  --ag-font-family: 'Inter', system-ui, sans-serif;
+  --ag-border-color: #e5e7eb;
+  --ag-row-border-color: #f3f4f6;
+  --ag-header-height: 26px;
+  --ag-row-height: 22px;
+  --ag-cell-horizontal-padding: 5px;
+  --ag-header-column-separator-display: block;
+  --ag-header-column-separator-color: #e5e7eb;
+  --ag-odd-row-background-color: #fafbfc;
+}
+.ag-theme-alpine .ag-header-cell-label { font-weight: 600; font-size: 10px; text-transform: uppercase; letter-spacing: 0.03em; }
+.ag-theme-alpine .ag-header { border-bottom: 2px solid #e5e7eb; }
+.ag-theme-alpine .ag-cell { display: flex; align-items: center; font-size: 9px; font-weight: 400; border-right: 1px solid #e5e7eb !important; border-bottom: 1px solid #e5e7eb !important; }
+.ag-theme-alpine .ag-row { border-bottom: none; }
+.ag-theme-alpine .ag-row-selected { background-color: #bfdbfe !important; }
+.ag-theme-alpine .ag-row-selected:hover { background-color: #93c5fd !important; }
+.ag-theme-alpine .ag-row-selected .ag-cell { color: #1e3a5f; font-weight: 500; }
+.ag-theme-alpine .ag-cell-pk { font-weight: 600; background: #f8fafc; }
+.ag-theme-alpine .ag-cell-rls-readonly { background-color: #f3f4f6 !important; color: #6b7280; }
+.ag-theme-alpine .ag-header-rls-readonly .ag-header-cell-label { color: #9ca3af; font-style: italic; }
+.ag-theme-alpine .ag-floating-filter-input { font-size: 9px !important; }
+.ag-theme-alpine .ag-paging-panel { font-size: 9px !important; height: 24px; }
+.ag-theme-alpine .ag-paging-page-size .ag-select { font-size: 9px !important; }
+
+/* Compact grid variant */
+.ag-compact .ag-header-cell-label { font-size: 9px !important; }
+.ag-compact .ag-cell { font-size: 10px !important; line-height: 22px !important; }
+.ag-compact { --ag-header-height: 26px; --ag-row-height: 22px; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   GLOBAL OVERRIDES — Force consistent sizing on ALL pages
+   These override inline styles that individual pages may set.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Page titles: max 13px */
+main h1, main [class*="page-title"] { font-size: 13px !important; font-weight: 700 !important; line-height: 1.3 !important; }
+main h2 { font-size: 12px !important; font-weight: 600 !important; }
+main h3 { font-size: 11px !important; font-weight: 600 !important; }
+
+/* Subtitles and descriptions */
+main p, main [class*="subtitle"] { font-size: 10px !important; }
+
+/* All body text in main content */
+main { font-size: 11px; }
+main td, main li { font-size: 11px !important; }
+main th { font-size: 9px !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: 0.04em !important; }
+
+/* Inputs, selects, textareas */
+main input, main select, main textarea { font-size: 10px !important; }
+main input[type="text"], main input[type="email"], main input[type="password"],
+main input[type="search"], main input[type="date"], main input[type="number"] {
+  padding: 3px 6px !important; border-radius: 4px !important;
+}
+main select { padding: 3px 6px !important; border-radius: 4px !important; }
+
+/* Buttons — compact */
+main button { font-size: 10px !important; }
+main button[class*="btn"] { font-size: 10px !important; padding: 3px 8px !important; border-radius: 5px !important; }
+
+/* Code/monospace blocks */
+main code { font-size: 9px !important; padding: 1px 4px !important; border-radius: 3px !important; }
+
+
+/* Stat numbers */
+main [style*="fontSize:18"], main [style*="fontSize:20"], main [style*="fontSize:22"],
+main [style*="fontSize:24"], main [style*="font-size:18"], main [style*="font-size: 18"] {
+  font-size: 14px !important;
+}
+
+/* Card padding: tighter */
+main [style*="padding:14px"], main [style*="padding: 14px"],
+main [style*="padding:16px"], main [style*="padding: 16px"] {
+  padding: 8px 10px !important;
+}
+
+/* Badges — smaller */
+main [style*="borderRadius:20"], main [style*="border-radius:20px"],
+main [style*="borderRadius:99"], main [style*="border-radius: 20"] {
+  font-size: 9px !important; padding: 1px 6px !important;
+}
+
+/* Table row spacing */
+main tr td { padding-top: 3px !important; padding-bottom: 3px !important; }
+main tr th { padding-top: 4px !important; padding-bottom: 4px !important; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   App shell – phone / tablet / desktop
+   ═══════════════════════════════════════════════════════════════════════════ */
+/* Full height that follows the phone's browser bar (100vh is taller than the
+   visible area on phones, which hid the footer and page bottoms). */
+.app-shell { height: 100vh; height: 100dvh; }
+
+/* Sidebar drawer (phones and tablets): finger-sized rows */
+.nav-roomy [data-nav-row] { padding-top: 9px; padding-bottom: 9px; font-size: 13px; }
+@keyframes drawerIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+.animate-drawer-in { animation: drawerIn 0.18s ease-out; }
+
+/* Phones (< 640px): pages laid out for desktop width. Nothing here applies
+   from 640px up, so tablet and desktop layouts are unchanged. */
+@media (max-width: 639px) {
+  /* Title-and-buttons rows wrap instead of running off the screen */
+  main .flex.justify-between, main [style*="justify-content: space-between"] { flex-wrap: wrap; }
+  /* Dialogs and popovers never wider than the screen */
+  main .fixed.inset-0 > *, main [style*="position: fixed"] > * { max-width: calc(100vw - 16px) !important; }
+  /* Side-by-side main + side panels stack */
+  main [style*="grid-template-columns: 2fr 1fr"], main [style*="grid-template-columns: 1fr 2fr"],
+  main [style*="grid-template-columns: 3fr 1fr"], main [style*="grid-template-columns: minmax(280px"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  /* Fixed 3–6 column grids drop to two columns; wide spans take the full row */
+  main .grid-cols-3, main .grid-cols-4, main .grid-cols-5, main .grid-cols-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main .col-span-3, main .col-span-4, main .col-span-5, main .col-span-6 { grid-column: 1 / -1; }
+  main [style*="grid-template-columns: repeat(3"], main [style*="grid-template-columns: repeat(4"],
+  main [style*="grid-template-columns: repeat(5"], main [style*="grid-template-columns: repeat(6"],
+  main [style*="grid-template-columns: repeat(7"], main [style*="grid-template-columns: repeat(8"],
+  main [style*="grid-template-columns: repeat(9"], main [style*="grid-template-columns: repeat(1"]:not([style*="repeat(1,"]):not([style*="repeat(1 "]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Scrollbar – Slim & Subtle
+   ═══════════════════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Animations
+   ═══════════════════════════════════════════════════════════════════════════ */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fade-in { animation: fadeIn 0.2s ease-out; }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+.animate-slide-in { animation: slideIn 0.15s ease-out; }
+@keyframes pulse-subtle { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+.animate-pulse-subtle { animation: pulse-subtle 2s ease-in-out infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Utility classes
+   ═══════════════════════════════════════════════════════════════════════════ */
+.text-gradient { @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-primary-400; }
+.glass { @apply bg-white/80 backdrop-blur-sm; }
+::selection { @apply bg-primary-200 text-primary-900; }
+
+/* Monospace code */
+code, .mono { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace; font-size: 0.92em; }
+
+/* Truncate with tooltip */
+.truncate-hover { @apply truncate; }
+.truncate-hover:hover { @apply overflow-visible whitespace-normal; }
+
+/* Header names (HeaderNamesLayer): admins see a line under a renamed header of a plain table / AG Grid */
+body[data-hn-admin] [data-hn-named] { box-shadow: inset 0 -2px 0 #818cf8; }

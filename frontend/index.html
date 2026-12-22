@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // iPhone/iPad zoom the page in whenever a field under 16px gets focus, and every
+    // ARS field is 10–11px. maximum-scale stops that jump; iOS still allows pinch-zoom.
+    // Android does not zoom on focus, so it keeps the plain viewport.
+    if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+      document.querySelector('meta[name=viewport]').setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0')
+    }
+  </script>
+  <link rel="icon" type="image/png" href="/v2-logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <title>ARS - Auto Replenishment System</title>
+  <style>
+    /* ARS preloader — visible from first paint until React mounts */
+    #ars-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: opacity 320ms ease;
+    }
+    #ars-preloader.fade-out { opacity: 0; pointer-events: none; }
+    #ars-preloader .ars-logo-box {
+      width: 80px;
+      height: 80px;
+      padding: 10px;
+      border-radius: 14px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(229, 30, 30, 0.35);
+      animation: ars-pulse 1.6s ease-in-out infinite;
+    }
+    #ars-preloader .ars-logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    #ars-preloader .ars-title {
+      margin-top: 22px;
+      color: #fff;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    #ars-preloader .ars-subtitle {
+      margin-top: 6px;
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+    #ars-preloader .ars-dots {
+      margin-top: 28px;
+      display: flex;
+      gap: 6px;
+    }
+    #ars-preloader .ars-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e51e1e;
+      animation: ars-bounce 1.6s ease-in-out infinite;
+    }
+    #ars-preloader .ars-dots span:nth-child(2) { animation-delay: 0.2s; }
+    #ars-preloader .ars-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes ars-pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 10px 30px rgba(229, 30, 30, 0.35); }
+      50% { transform: scale(1.05); box-shadow: 0 14px 40px rgba(229, 30, 30, 0.55); }
+    }
+    @keyframes ars-bounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <div id="ars-preloader">
+    <div class="ars-logo-box">
+      <img src="/v2-logo.png" alt="V2 Value & Variety" />
+    </div>
+    <div class="ars-title">ARS</div>
+    <div class="ars-subtitle">Auto Replenishment System</div>
+    <div class="ars-dots"><span></span><span></span><span></span></div>
+  </div>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
